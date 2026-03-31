@@ -24,7 +24,7 @@ function fetchData() {
     .catch((err) => {
       document.getElementById("app").style.display = "none";
       document.getElementById("errorMessage").textContent =
-        "Something went wrong. Try again!";
+        "Something went wrong. Please refresh the page to try again.";
     });
 }
 
