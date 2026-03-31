@@ -10,7 +10,6 @@ fromCurrency.addEventListener("change", exchangeCurrency);
 toCurrency.addEventListener("change", exchangeCurrency);
 swapBtn.addEventListener("click", swapCurrencies);
 
-
 function fetchData() {
   fetch("https://open.er-api.com/v6/latest/USD")
     .then((res) => res.json())
@@ -31,7 +30,6 @@ function fetchData() {
 
 fetchData();
 
-
 function buildDropDowns(data) {
   data.forEach((name) => {
     const option1 = document.createElement("option");
@@ -49,7 +47,6 @@ function buildDropDowns(data) {
   toCurrency.value = "DKK";
 }
 
-
 function exchangeCurrency() {
   const amount = parseFloat(userValue.value);
   const from = fromCurrency.value;
@@ -57,8 +54,17 @@ function exchangeCurrency() {
 
   const rateFrom = currency[from];
   const rateTo = currency[to];
+  if (userValue.value === "") {
+    valueAfterExchange.textContent = "";
+    return;
+  }
 
-  if (!amount || !rateFrom || !rateTo) return;
+  if (amount < 0) {
+    valueAfterExchange.textContent = "Amount must be positive";
+    return;
+  }
+
+  if (isNaN(amount) || !rateFrom || !rateTo) return;
 
   const amountInUSD = amount / rateFrom;
   const result = amountInUSD * rateTo;
@@ -66,15 +72,10 @@ function exchangeCurrency() {
   valueAfterExchange.textContent = result.toFixed(2) + " " + to;
 }
 
-
 function swapCurrencies() {
   const temp = fromCurrency.value;
   fromCurrency.value = toCurrency.value;
   toCurrency.value = temp;
 
- 
   exchangeCurrency();
 }
-
-
-
