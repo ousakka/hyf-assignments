@@ -1,11 +1,51 @@
+html {
+  font-size: 16px;
+}
+
 body {
   font-family: Arial, sans-serif;
-  background: #f4f4f4;
+  background: #FFF2D0;
   margin: 0;
+  color: #E36A6A;
 }
 
 .app {
-  max-width: 800px;
+  max-width: 50rem;
   margin: auto;
-  padding: 20px;
+  padding: 1.25rem;
+}
+
+.form {
+  display: flex;
+  gap: 0.625rem;
+  margin-bottom: 1.25rem;
+}
+
+input {
+  flex: 1;
+  padding: 0.625rem;
+}
+
+button {
+  padding: 0.625rem;
+  cursor: pointer;
+  border-radius: 1rem;
+  background-color: #FFB2B2;
+  border: none;
+}
+
+.preview img {
+  max-width: 100%;
+  margin-top: 1.25rem;
+}
+
+.card {
+  background: white;
+  padding: 0.625rem;
+  margin-top: 0.625rem;
+  border-radius: 0.3125rem;
+}
+
+.card img {
+  width: 100%;
 }
