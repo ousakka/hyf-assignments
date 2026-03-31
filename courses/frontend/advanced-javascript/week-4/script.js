@@ -43,3 +43,23 @@ generateBtn.addEventListener("click", async () => {
     alert("Something went wrong");
   }
 });
+
+class Screenshot {
+  constructor(url, imageUrl, id = null) {
+    this.url = url;
+    this.imageUrl = imageUrl;
+    this.id = id;
+  }
+
+  render() {
+    const div = document.createElement("div");
+    div.className = "card";
+
+    div.innerHTML = `
+      <img src="${this.imageUrl}" />
+      <p>${this.url}</p>
+    `;
+
+    return div;
+  }
+}
