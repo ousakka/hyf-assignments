@@ -3,13 +3,15 @@ let currency = {};
 const fromCurrency = document.getElementById("fromCurrency");
 const toCurrency = document.getElementById("toCurrency");
 const userValue = document.getElementById("userValue");
+const swapBtn = document.getElementById("swapBtn");
 const valueAfterExchange = document.getElementById("valueAfterExchange");
 userValue.addEventListener("input", exchangeCurrency);
 fromCurrency.addEventListener("change", exchangeCurrency);
 toCurrency.addEventListener("change", exchangeCurrency);
+swapBtn.addEventListener("click", swapCurrencies);
 
 
-function fetchingData() {
+function fetchData() {
   fetch("https://open.er-api.com/v6/latest/USD")
     .then((res) => res.json())
     .then((data) => {
@@ -27,7 +29,7 @@ function fetchingData() {
     });
 }
 
-fetchingData();
+fetchData();
 
 
 function buildDropDowns(data) {
@@ -62,6 +64,16 @@ function exchangeCurrency() {
   const result = amountInUSD * rateTo;
 
   valueAfterExchange.textContent = result.toFixed(2) + " " + to;
+}
+
+
+function swapCurrencies() {
+  const temp = fromCurrency.value;
+  fromCurrency.value = toCurrency.value;
+  toCurrency.value = temp;
+
+ 
+  exchangeCurrency();
 }
 
 
