@@ -91,3 +91,34 @@ saveBtn.addEventListener("click", async () => {
     alert("Failed to save screenshot");
   }
 });
+
+const savedList = document.getElementById("savedList");
+
+async function loadScreenshots() {
+  try {
+    const response = await fetch(
+      "https://crudcrud.com/api/6b666c2b8e8844b9abed7b44cdc4e178/screenshots"
+    );
+
+    const data = await response.json();
+
+    savedList.innerHTML = "";
+
+    data.forEach(item => {
+      const screenshot = new Screenshot(
+        item.url,
+        item.imageUrl,
+        item._id
+      );
+
+      const element = screenshot.render();
+      savedList.appendChild(element);
+    });
+
+  } catch (error) {
+    console.error(error);
+    alert("Failed to load saved screenshots");
+  }
+}
+
+window.addEventListener("load", loadScreenshots);
