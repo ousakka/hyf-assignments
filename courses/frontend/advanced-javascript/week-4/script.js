@@ -54,10 +54,43 @@ class Screenshot {
     const div = document.createElement("div");
     div.className = "card";
 
+    const deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "Delete";
+
+    deleteBtn.addEventListener("click", async () => {
+      console.log("Deleting ID:", this.id);
+
+      if (!this.id) {
+        alert("No ID found for this screenshot");
+        return;
+      }
+
+      try {
+        const response = await fetch(
+          `https://crudcrud.com/api/6b666c2b8e8844b9abed7b44cdc4e178/screenshots/${this.id}`,
+          {
+            method: "DELETE"
+          }
+        );
+
+        if (!response.ok) {
+          throw new Error("Delete failed");
+        }
+
+        div.remove();
+
+      } catch (error) {
+        console.error(error);
+        alert("Failed to delete screenshot");
+      }
+    });
+
     div.innerHTML = `
       <img src="${this.imageUrl}" />
       <p>${this.url}</p>
     `;
+
+    div.appendChild(deleteBtn);
 
     return div;
   }
