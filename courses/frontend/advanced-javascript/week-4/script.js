@@ -15,9 +15,9 @@ generateBtn.addEventListener("click", async () => {
         headers: {
           "Content-Type": "application/json",
           "X-RapidAPI-Key": apiKey,
-          "X-RapidAPI-Host": "website-screenshot6.p.rapidapi.com"
-        }
-      }
+          "X-RapidAPI-Host": "website-screenshot6.p.rapidapi.com",
+        },
+      },
     );
 
     const data = await response.json();
@@ -33,11 +33,10 @@ generateBtn.addEventListener("click", async () => {
 
     currentScreenshot = {
       url,
-      imageUrl
+      imageUrl,
     };
 
     preview.innerHTML = `<img src="${imageUrl}" />`;
-
   } catch (error) {
     console.error(error);
     alert("Something went wrong");
@@ -63,3 +62,32 @@ class Screenshot {
     return div;
   }
 }
+const saveBtn = document.getElementById("saveBtn");
+
+saveBtn.addEventListener("click", async () => {
+  if (!currentScreenshot) {
+    alert("No screenshot to save");
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      "https://crudcrud.com/api/6b666c2b8e8844b9abed7b44cdc4e178/screenshots",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(currentScreenshot),
+      },
+    );
+
+    const saved = await response.json();
+    console.log("Saved:", saved);
+
+    alert("Screenshot saved!");
+  } catch (error) {
+    console.error(error);
+    alert("Failed to save screenshot");
+  }
+});
