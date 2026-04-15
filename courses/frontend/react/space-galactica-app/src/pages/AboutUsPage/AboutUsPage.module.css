@@ -41,3 +41,55 @@
   opacity: 1;
   transform: scale(1.1);
 }
+
+
+
+.valuesContainer {
+  color: white;
+  padding: 60px 40px;
+}
+
+.valuesSmallTitle {
+  font-size: 14px;
+  opacity: 0.6;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.valuesTitle {
+  font-size: 40px;
+  margin-bottom: 50px;
+}
+
+
+.valuesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+}
+
+
+.valueItem {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding-bottom: 30px;
+}
+
+
+.valueItem h1 {
+  font-size: 60px;
+  margin-bottom: 10px;
+  opacity: 0.9;
+}
+
+
+.valueItem h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+
+.valueItem p {
+  font-size: 14px;
+  opacity: 0.7;
+  line-height: 1.5;
+}
