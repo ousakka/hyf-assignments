@@ -9,10 +9,7 @@ const OurValues = () => {
   // Create the "Our Values" section.
   // Use the descriptions provided in /src/pages/AboutUsPage/README.md.
   // Some inspiration ideas can be found in /data/inspiration_about_us.
-  return (
-    <p> ADD OUR VALUES HERE </p>
-  );
-};
+}
 
 const OurCrew = () => {
   // 🧑🏽‍🚀 Task - Week 1
@@ -20,10 +17,7 @@ const OurCrew = () => {
   // Use the descriptions provided in /src/pages/AboutUsPage/README.md.
   // Use the pictures from /public/crew.
   // Some inspiration ideas can be found in /data/inspiration_about_us.
-  return (
-    <p> ADD OUR CREW HERE </p>
-  );
-}
+};
 
 const OurPartners = () => {
   // 🧑🏽‍🚀 Task - Week 1
@@ -32,10 +26,23 @@ const OurPartners = () => {
   // Use the pictures from /public/business_partners.
   // Some inspiration ideas can be found in /data/inspiration_about_us.
   return (
-    <p> ADD OUR PARTNERS HERE </p>
-  );
-}
+    <div className={styles.partnersContainer}>
+      <p className={styles.partnersText}>
+        We collaborate with some of the most respected names in the space and technology industries to make every journey extraordinary.
+      </p>
 
+      <div className={styles.partnersGrid} >
+        <img src="/business_partners/alphabet-logo.png" alt="Partner 1" width="120" />
+        <img src="/business_partners/amazon_logo.png" alt="Partner 2" width="120" />
+        <img src="/business_partners/CBC_Logo_White.png" alt="Partner 3" width="120" />
+        <img src="/business_partners/nyu-logo.png" alt="Partner 4" width="120" />
+        <img src="/business_partners/QueensLogo_white.png" alt="Partner 5" width="120" />
+        <img src="/business_partners/samsung-logo.png" alt="Partner 6" width="120" />
+        <img src="/business_partners/sodexo-logo.png" alt="Partner 6" width="120" />
+      </div>
+    </div>
+  );
+};
 
 export const Crew = () => {
   return (
@@ -53,6 +60,10 @@ export const Crew = () => {
 
          {/* 🧑🏽‍🚀 Task - Week 1 */}
          {/* Use the "OurPartners" component here. */}
+         <section className="card">
+           <h2>Our Partners</h2>
+           <OurPartners />
+         </section>
       </main>
     </div>
   );
