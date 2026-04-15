@@ -11,11 +11,11 @@ const OurValues = () => {
   // Some inspiration ideas can be found in /data/inspiration_about_us.
   return (
     <div className={styles.valuesContainer}>
-      {/* Title */}
+      
       <p className={styles.valuesSmallTitle}>OUR VALUES</p>
       <h2 className={styles.valuesTitle}>Rules to Live By</h2>
 
-      {/* Grid */}
+      
       <div className={styles.valuesGrid}>
         <div className={styles.valueItem}>
           <h1>01</h1>
@@ -70,7 +70,49 @@ const OurCrew = () => {
   // Use the descriptions provided in /src/pages/AboutUsPage/README.md.
   // Use the pictures from /public/crew.
   // Some inspiration ideas can be found in /data/inspiration_about_us.
+  return (
+    <div className={styles.crewContainer}>
+
+      <p className={styles.crewSmallTitle}>OUR TEAM</p>
+      <h2 className={styles.crewTitle}>Who we are</h2>
+
+      <p className={styles.crewDescription}>
+        Our crew is the heart and soul of Galactica. We are a diverse team of space explorers,
+        engineers, and visionaries working together to make space travel accessible and exciting.
+      </p>
+
+      
+      <div className={styles.crewGrid}>
+
+        <div className={styles.crewCard}>
+          <img src="public/crew/image-anousheh-ansari.png" alt="Sarah Vega" />
+          <h3>Captain Sarah Vega</h3>
+          <p>Mission Leader</p>
+        </div>
+
+        <div className={styles.crewCard}>
+          <img src="public/crew/image-douglas-hurley.png" alt="Leo Redding" />
+          <h3>Dr. Leo Redding</h3>
+          <p>Chief Astrophysicist</p>
+        </div>
+
+        <div className={styles.crewCard}>
+          <img src="public/crew/image-mark-shuttleworth.png" alt="Mark Shuttleworth" />
+          <h3>Mark Shuttleworth</h3>
+          <p>Chief Engineer</p>
+        </div>
+
+        <div className={styles.crewCard}>
+          <img src="public/crew/image-victor-glover.png" alt="Alex Santos" />
+          <h3>Alex Santos</h3>
+          <p>Mission Specialist</p>
+        </div>
+
+      </div>
+    </div>
+  );
 };
+
 
 const OurPartners = () => {
   // 🧑🏽‍🚀 Task - Week 1
